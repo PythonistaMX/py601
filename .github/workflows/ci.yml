@@ -9,8 +9,10 @@
 # no depende de Docker ni de otra acción de terceros, y arranca en minutos;
 # el paso de coherencia evita que requirements.txt y el devcontainer se desvíen.
 #
-# Tope en 3.14: con Python 3.15.2, pandas 2.3.3 termina en fallo de
-# segmentación dentro de pd.to_datetime (pandas/_libs/pandas_datetime).
+# Regla de versiones: el entorno del curso usa Python 3.14; la CI prueba
+# 3.13 y 3.14; 3.15 queda fuera por el fallo medido de pandas (con Python
+# 3.15.2, pandas 2.3.3 termina en fallo de segmentación dentro de
+# pd.to_datetime, en pandas/_libs/pandas_datetime).
 #
 # Etiquetas de celda: raises-exception, skip-execution y requiere-red
 # (esta última se omite siempre, porque la CI no usa red externa).

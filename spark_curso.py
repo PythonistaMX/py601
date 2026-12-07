@@ -8,8 +8,8 @@ posteriores de la serie.
 
 Todos los cuadernos crean su SparkSession así (desde la raíz del repositorio):
 
-    from sesion_spark import crear_sesion
-    spark = crear_sesion("py601-<cuaderno>")
+    from spark_curso import crear_spark
+    spark = crear_spark("py601-<cuaderno>")
 """
 
 from __future__ import annotations
@@ -17,7 +17,7 @@ from __future__ import annotations
 from pyspark.sql import SparkSession
 
 
-def crear_sesion(app_name: str = "py601-pyspark") -> SparkSession:
+def crear_spark(app_name: str = "py601-pyspark") -> SparkSession:
     """Arranca Spark en este equipo, usando todos los núcleos disponibles."""
     return (
         SparkSession.builder.appName(app_name)

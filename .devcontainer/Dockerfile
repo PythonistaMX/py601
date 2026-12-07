@@ -1,21 +1,22 @@
-# Python 3.14 sobre Debian trixie, que trae OpenJDK 21.
-# Se fija la etiqueta 3.3.4-3.14-trixie (existe en el registro); la 1-3.14-trixie no existe.
+# Python 3.14 sobre Debian trixie; OpenJDK 21 se instala abajo.
 FROM mcr.microsoft.com/devcontainers/python:3.3.4-3.14-trixie
 
 USER root
 
-# Se retira el repo de Yarn de la imagen base, cuya clave pública está
-# caducada y hace fallar apt-get update.
 ENV TZ=America/Mexico_City
-ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64
+# Enlace sin arquitectura en la ruta: la imagen existe para amd64 y arm64.
+ENV JAVA_HOME=/usr/lib/jvm/java-21
 ENV PATH="${JAVA_HOME}/bin:${PATH}"
 ENV SPARK_CONF_DIR=/opt/spark-conf
 ENV PYSPARK_PYTHON=/usr/local/bin/python
 ENV PYSPARK_DRIVER_PYTHON=/usr/local/bin/python
 
+# Se retira el repo de Yarn de la imagen base, cuya clave pública está
+# caducada y hace fallar apt-get update.
 RUN rm -f /etc/apt/sources.list.d/yarn.list \
     && apt-get update \
     && apt-get install -y --no-install-recommends openjdk-21-jdk-headless ca-certificates tzdata \
+    && ln -s "/usr/lib/jvm/java-21-openjdk-$(dpkg --print-architecture)" /usr/lib/jvm/java-21 \
     && ln -sf /usr/share/zoneinfo/$TZ /etc/localtime \
     && echo "$TZ" > /etc/timezone \
     && rm -rf /var/lib/apt/lists/*

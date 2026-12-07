@@ -10,7 +10,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from sesion_spark import crear_sesion  # noqa: E402
+from spark_curso import crear_spark  # noqa: E402
 
 
 def _versiones(spark) -> dict[str, str]:
@@ -35,7 +35,7 @@ def probar_spark_sql(spark) -> None:
 
 def main() -> int:
     print("=== Versiones ===")
-    spark = crear_sesion(app_name="py601-prueba")
+    spark = crear_spark(app_name="py601-prueba")
     for k, v in _versiones(spark).items():
         print(f"  {k}: {v}")
     try:

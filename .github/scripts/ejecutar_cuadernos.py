@@ -15,8 +15,8 @@ ensucien el repositorio. El repositorio no se modifica.
 
 El directorio de trabajo es el que usaría el estudiante al abrir el
 cuaderno: la raíz para las lecciones y soluciones/ para las versiones con
-soluciones, de modo que import sesion_spark, data/ e img/ se resuelvan
-igual (los de soluciones/ buscan sesion_spark.py en . o .. y enlazan el
+soluciones, de modo que import spark_curso, data/ e img/ se resuelvan
+igual (los de soluciones/ buscan spark_curso.py en . o .. y enlazan el
 logo con ../img/). Falla (código 1) si falla cualquier cuaderno.
 
 Uso:
@@ -148,7 +148,7 @@ NO_ENLAZAR = {".git", ".github", "legado", "soluciones", "ejercicios", "spark-wa
 def enlazar_raiz(raiz: str, tmp: str) -> None:
     """Enlaza en tmp lo que los cuadernos usan por ruta relativa (data/, img/,
     scripts/, módulos .py de la raíz, etc.), salvo los cuadernos, .git y legado/.
-    Así `import sesion_spark` y `data/...` funcionan como con cwd en la raíz,
+    Así `import spark_curso` y `data/...` funcionan como con cwd en la raíz,
     pero los archivos que Spark crea en el cwd (spark-warehouse, metastore_db)
     quedan en tmp."""
     for nombre in sorted(os.listdir(raiz)):
@@ -161,7 +161,7 @@ def directorio_trabajo(ruta: str, tmp: str) -> str:
     """cwd que usaría el estudiante al abrir el cuaderno.
 
     En la raíz, tmp (réplica de la raíz). En soluciones/, tmp/soluciones,
-    para que ../data, ../img y la búsqueda de sesion_spark.py en . o ..
+    para que ../data, ../img y la búsqueda de spark_curso.py en . o ..
     resuelvan igual que al trabajar desde esa carpeta. No se enlaza la
     carpeta real, para que spark-warehouse no se escriba en el repositorio.
     """
