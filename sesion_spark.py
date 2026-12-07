@@ -1,12 +1,12 @@
-"""Crea la sesión de Spark que usan todos los cuadernos del curso.
+"""Crea la SparkSession que usan todos los cuadernos del curso.
 
-Una sesión es el punto de partida para trabajar con datos en Spark:
+Una SparkSession es el punto de partida para trabajar con datos en Spark:
 permite leer tablas, hacer consultas y abrir la interfaz web en el
 puerto 4040. Este curso no añade al arranque herramientas de tablas
 transaccionales ni de catálogo compartido; esas se ven en cursos
 posteriores de la serie.
 
-Todos los cuadernos crean su sesión así (desde la raíz del repositorio):
+Todos los cuadernos crean su SparkSession así (desde la raíz del repositorio):
 
     from sesion_spark import crear_sesion
     spark = crear_sesion("py601-<cuaderno>")
