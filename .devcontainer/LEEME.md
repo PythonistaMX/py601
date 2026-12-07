@@ -10,8 +10,11 @@ consultas SQL se hacen con `spark.sql()`.
 
 ## Qué incluye
 
-- Python 3.12 y Java 17 (Spark necesita Java; se instala el JDK 17, que es
-  una versión que Spark 4.3 admite de forma oficial).
+- Python 3.14 y Java 21 (Spark necesita Java; se instala el JDK 21, que es
+  una versión que Spark 4.3 admite de forma oficial). La integración continua
+  prueba los cuadernos con Python 3.13 y 3.14. Python 3.15 no se usa: con
+  3.15.2, pandas 2.3.3 termina en fallo de segmentación al convertir fechas
+  con `pd.to_datetime`.
 - PySpark **4.3.0**, con Spark SQL y la interfaz web de Spark en el puerto 4040.
 - JupyterLab (puerto 8888), para abrir los cuadernos.
 

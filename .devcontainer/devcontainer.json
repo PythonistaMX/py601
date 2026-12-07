@@ -25,8 +25,9 @@
   },
   "remoteEnv": {
     "SPARK_CONF_DIR": "/opt/spark-conf",
-    "PYSPARK_PYTHON": "python",
-    "PYSPARK_DRIVER_PYTHON": "python"
+    "PYSPARK_PYTHON": "/usr/local/bin/python",
+    "PYSPARK_DRIVER_PYTHON": "/usr/local/bin/python",
+    "TZ": "America/Mexico_City"
   },
   "customizations": {
     "vscode": {

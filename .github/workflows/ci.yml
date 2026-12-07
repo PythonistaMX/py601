@@ -1,13 +1,16 @@
 ---
 # Valida pies, logo de portada y etiquetas; ejecuta con nbclient los
-# cuadernos de lección de la raíz y de soluciones/ (no legado/) y recorre
-# el historial con gitleaks.
+# cuadernos de lección de la raíz y de soluciones/ (no legado/) en
+# Python 3.13 y 3.14 con Java 21, y recorre el historial con gitleaks.
 #
-# Entorno de ejecución: el mismo del devcontainer, sin construir la imagen.
-# Python 3.12, Java 17 y requirements.txt (PySpark 4.3.0). Se prefiere a
+# Entorno de ejecución: el mismo del devcontainer (Python 3.14, Java 21),
+# sin construir la imagen; la matriz agrega Python 3.13. Se prefiere a
 # devcontainers/ci porque no necesita permisos de escritura de paquetes,
 # no depende de Docker ni de otra acción de terceros, y arranca en minutos;
 # el paso de coherencia evita que requirements.txt y el devcontainer se desvíen.
+#
+# Tope en 3.14: con Python 3.15.2, pandas 2.3.3 termina en fallo de
+# segmentación dentro de pd.to_datetime (pandas/_libs/pandas_datetime).
 #
 # Etiquetas de celda: raises-exception, skip-execution y requiere-red
 # (esta última se omite siempre, porque la CI no usa red externa).
@@ -27,12 +30,15 @@ permissions:
 jobs:
   validar:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.13", "3.14"]
     env:
       SPARK_CONF_DIR: ${{ github.workspace }}/.devcontainer
       SPARK_LOCAL_IP: 127.0.0.1
-      PYSPARK_PYTHON: python
-      PYSPARK_DRIVER_PYTHON: python
+      TZ: America/Mexico_City
       CELDA_TIMEOUT: "180"
       CUADERNO_TIMEOUT: "900"
     steps:
@@ -42,20 +48,20 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Configurar Python 3.12
+      - name: Configurar Python ${{ matrix.python }}
         # v7.1.0
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
         with:
-          python-version: "3.12"
+          python-version: ${{ matrix.python }}
           cache: pip
           cache-dependency-path: requirements.txt
 
-      - name: Configurar JDK 17
+      - name: Configurar JDK 21
         # v6.3.0
         uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880
         with:
           distribution: temurin
-          java-version: "17"
+          java-version: "21"
 
       - name: Comprobar el enlace del logo de portada
         run: python .github/scripts/validar_pythonista.py
@@ -72,6 +78,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
           python -m ipykernel install --user --name python3
+
+      - name: Fijar el intérprete de Spark
+        run: |
+          echo "PYSPARK_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
+          echo "PYSPARK_DRIVER_PYTHON=$(command -v python)" >> "$GITHUB_ENV"
 
       - name: Validar cuadernos, pies y etiquetas
         run: python .github/scripts/validar_cuadernos.py

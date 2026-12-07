@@ -6,7 +6,7 @@ Requisito: programar en Python y conocer las herramientas de análisis de datos 
 
 El entorno reproducible está en `.devcontainer/`. Las consultas SQL se hacen con `spark.sql()`, no con extensiones de celda. Todos los cuadernos crean la SparkSession con `sesion_spark.crear_sesion()` (módulo en la raíz del repositorio).
 
-Versiones del entorno: Python 3.12, Java 17 y PySpark 4.3.0 (referencia: `.devcontainer/LEEME.md`).
+Versiones del entorno: Python 3.14, Java 21 y PySpark 4.3.0 (referencia: `.devcontainer/LEEME.md`).
 
 ## Licencias
 
