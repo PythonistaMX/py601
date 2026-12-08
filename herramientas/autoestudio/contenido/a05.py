@@ -153,7 +153,7 @@ def construir():
                "Productos = 4.",
                "Regiones = 3.",
                "4 × 3 = 12 combinaciones."],
-              "Con tablas grandes el resultado explota: 1 000 000 × 1 000 son mil millones de filas.",
+              "Con tablas grandes el resultado explota: 1 000 000 × 1 000 son mil millones de filas.",
               "Un producto cartesiano combina cada fila de un lado con todas las del otro y no usa llave. Es útil con tablas pequeñas, "
               "por ejemplo para armar todas las combinaciones de producto y región, y peligroso con tablas grandes. El ejemplo de mil "
               "millones es ilustrativo.",

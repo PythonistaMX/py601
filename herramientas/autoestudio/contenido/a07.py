@@ -94,7 +94,7 @@ def construir():
                "Un criterio sin un valor esperado concreto no se puede comprobar: «plata está limpia» no es un criterio, «138 filas» sí.",
                ("tabla", [["Criterio", "Valor esperado"], ["Filas en bronce", "163 (102 + 61)"], ["Plata, cuarentena, duplicados", "138, 14 y 11"],
                           ["Esquema de plata", "Los tipos del contrato"], ["Particiones de plata", "Ocho fechas"],
-                          ["Volumen total de plata", "6 720.00 litros, calculado aparte"]],
+                          ["Volumen total de plata", "6 720.00 litros, calculado aparte"]],
                 {"anchos": [2.9, 2.55], "tam": 13, "alto_fila": 0.62}),
                "El notebook 17 define once criterios, numerados con la letra A seguida de un número (no confundir con las guías). Entre "
                "ellos: filas por capa, conciliación, filas de cuarentena por motivo, esquema, ausencia de duplicados, particiones, la "

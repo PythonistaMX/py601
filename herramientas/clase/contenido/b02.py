@@ -47,7 +47,7 @@ DECK = dict(
            "Dirección: el puerto 4040 del equipo",
            "Está disponible mientras la SparkSession está activa. El plan de ejecución es la descripción del cálculo que Spark prepara antes de ejecutarlo."),
         fl("Ejemplo del notebook: un millón de números en 4 particiones",
-           [("Grupo de trabajos", "una etiqueta para encontrarlo"), ("Colección repartida", "1 000 000 de números en 4 particiones"), ("Una acción: contar", "pide el resultado"), ("En la interfaz", "una etapa con 4 tareas, una por partición")],
+           [("Grupo de trabajos", "una etiqueta para encontrarlo"), ("Colección repartida", "1 000 000 de números en 4 particiones"), ("Una acción: contar", "pide el resultado"), ("En la interfaz", "una etapa con 4 tareas, una por partición")],
            "La colección se llama RDD; el notebook 04 la estudia",
            "Para tener algo que observar se usa un RDD, la colección distribuida más básica, solo porque es la forma más corta de producir un trabajo con particiones conocidas. Los RDD no son el camino del curso: los DataFrames empiezan en el notebook 05.", res=(3,)),
         fl("El rastreador de estado da la misma información desde Python",

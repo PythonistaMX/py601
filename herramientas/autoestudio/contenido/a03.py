@@ -117,15 +117,15 @@ def construir():
                ("tamaño total", "la suma de lo que pesan todos los archivos de datos del directorio."),
                ("número de archivos", "cuántos archivos de datos hay; sin contar los archivos de control que Spark agrega.")],
               ["Notebook 06, las mismas 8 lecturas escritas en Parquet:",
-               "En 4 archivos: 5 934 bytes en total.",
-               "5 934 ÷ 4 = 1 483.5 ≈ 1 484 bytes por archivo.",
-               "En 1 archivo: 1 627 ÷ 1 = 1 627 bytes por archivo.",
+               "En 4 archivos: 5 934 bytes en total.",
+               "5 934 ÷ 4 = 1 483.5 ≈ 1 484 bytes por archivo.",
+               "En 1 archivo: 1 627 ÷ 1 = 1 627 bytes por archivo.",
                "Los 4 archivos ocupan en total más que el único archivo."],
-              "Con datos tan pequeños, la diferencia del tamaño medio (≈ 1 484 frente a 1 627 bytes) es poca; la señal es el total: el de los 4 archivos es 3.6 veces el del archivo único, por la información fija que guarda cada archivo. Con datos reales, un tamaño medio de pocos KB o MB frente a cientos de MB es la señal típica.",
+              "Con datos tan pequeños, la diferencia del tamaño medio (≈ 1 484 frente a 1 627 bytes) es poca; la señal es el total: el de los 4 archivos es 3.6 veces el del archivo único, por la información fija que guarda cada archivo. Con datos reales, un tamaño medio de pocos KB o MB frente a cientos de MB es la señal típica.",
               "El notebook 06 calcula el tamaño medio de las dos salidas de la sección 8. Con solo 8 lecturas, repartirlas en 4 "
-              "archivos no baja en proporción el tamaño medio (1 483.5 ≈ 1 484 frente a 1 627 bytes), porque cada archivo guarda información fija propia "
-              "(el esquema y la información de sus bloques). Además, el total de los 4 archivos, 5 934 bytes, supera al del archivo "
-              "único, 1 627 bytes. Ese gasto fijo por archivo es parte del problema de los archivos pequeños.")
+              "archivos no baja en proporción el tamaño medio (1 483.5 ≈ 1 484 frente a 1 627 bytes), porque cada archivo guarda información fija propia "
+              "(el esquema y la información de sus bloques). Además, el total de los 4 archivos, 5 934 bytes, supera al del archivo "
+              "único, 1 627 bytes. Ese gasto fijo por archivo es parte del problema de los archivos pequeños.")
     g.concepto("Parte 3 · Particionar en disco", "Particionar la salida en disco", "Una carpeta por cada valor de una columna",
                "Escribir un subdirectorio por cada valor de una columna, con nombre columna=valor. La columna ya no va dentro de los archivos: su valor está en el nombre de la carpeta.",
                "Al leer con un filtro sobre esa columna, Spark lee solo las carpetas necesarias. Eso se llama poda de particiones.",
