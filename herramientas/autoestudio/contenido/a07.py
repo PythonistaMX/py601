@@ -80,7 +80,7 @@ def construir():
     g.concepto("Parte 2 · Duplicados", "Una sola fila por registro: la más reciente", "Deduplicar con una ventana",
                "Entre las filas válidas, si un registro llega más de una vez se conserva la del lote más reciente. Las demás se cuentan como duplicados descartados.",
                "Así plata refleja la versión vigente de cada registro: un reenvío corregido reemplaza al original.",
-               "Los duplicados descartados no van a cuarentena: no son errores, son versiones anteriores.",
+               "Los duplicados descartados no van a cuarentena; no son errores: son versiones anteriores o copias idénticas.",
                ("flujo", [("Registro 95", "en lote_1 y lote_2"), ("Numerar", "por registro, lote descendente"), ("Posición 1", "lote_2 se queda")],
                 {"resaltar": (2,)}),
                "Es la numeración de la guía A5: una ventana por número de registro, ordenada por lote de más reciente a más antiguo, y "
@@ -94,7 +94,7 @@ def construir():
                "Un criterio sin un valor esperado concreto no se puede comprobar: «plata está limpia» no es un criterio, «138 filas» sí.",
                ("tabla", [["Criterio", "Valor esperado"], ["Filas en bronce", "163 (102 + 61)"], ["Plata, cuarentena, duplicados", "138, 14 y 11"],
                           ["Esquema de plata", "Los tipos del contrato"], ["Particiones de plata", "Ocho fechas"],
-                          ["Volumen total de plata", "6 720.00 litros, calculado aparte"]],
+                          ["Volumen total de plata", "6 720.00 litros, calculado aparte"]],
                 {"anchos": [2.9, 2.55], "tam": 13, "alto_fila": 0.62}),
                "El notebook 17 define once criterios, numerados con la letra A seguida de un número (no confundir con las guías). Entre "
                "ellos: filas por capa, conciliación, filas de cuarentena por motivo, esquema, ausencia de duplicados, particiones, la "
@@ -109,7 +109,8 @@ def construir():
                ("duplicados descartados", "filas válidas cuyo id_registro ya está en plata; se conserva la del lote más reciente. En el notebook: 1 fila idéntica dentro del lote_1 y 10 registros reenviados en el lote_2 = 11.")],
               ["Notebook 17:",
                "bronce = 102 + 61 = 163",
-               "plata = 138, cuarentena = 14, duplicados = 11",
+               "plata = 138, cuarentena = 14,",
+               "duplicados descartados = 11",
                "138 + 14 + 11 = 163: la cuenta cuadra."],
               "Si la suma no da 163, alguna etapa pierde o inventa filas: el criterio falla antes de publicar.",
               "A diferencia de A4, aquí se valida primero y después se quitan los duplicados por id_registro. 163 filas llegan a bronce; 138 quedan en plata, 14 van "

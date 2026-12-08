@@ -142,7 +142,7 @@ def construir():
               "tareas de una etapa = particiones",
               [("tareas de una etapa", "cuántas unidades de trabajo lanza Spark en esa etapa; cada una la ejecuta un núcleo."),
                ("particiones", "en cuántas porciones están repartidos los datos que procesa esa etapa.")],
-              ["En el notebook 03 se cuentan 1 000 000 de números repartidos en 4 particiones.",
+              ["En el notebook 03 se cuentan 1 000 000 de números repartidos en 4 particiones.",
                "Particiones = 4.",
                "Tareas de la etapa = 4.",
                "La pestaña Stages de la interfaz web muestra esa etapa con 4 tareas."],
