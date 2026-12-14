@@ -2,7 +2,12 @@
 version: 2
 updates:
   - package-ecosystem: pip
-    directory: /
+    # El CI exige que requirements.txt y .devcontainer/requirements.txt tengan
+    # las mismas versiones (paso «coherencia»). Dependabot vigila las dos
+    # carpetas y las actualiza en el mismo PR para que no se desalineen.
+    directories:
+      - /
+      - /.devcontainer
     schedule:
       interval: weekly
       day: monday

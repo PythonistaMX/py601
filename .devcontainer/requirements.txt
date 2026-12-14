@@ -3,5 +3,5 @@
 # pandas se mantiene en la serie 2 hasta confirmar el uso con la serie 3.
 pyspark[sql]==4.3.0
 pandas>=2.3.3,<3
-jupyterlab==4.6.6
+jupyterlab==4.6.7
 ipykernel==7.4.0
